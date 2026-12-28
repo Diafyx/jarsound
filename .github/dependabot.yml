@@ -1,0 +1,32 @@
+# Weekly version updates. Minor and patch updates share one pull request, and
+# each major update gets its own. A new version waits 14 days, so a bad release
+# is usually found before it gets here. Security fixes do not wait.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: build(deps)
+    labels: [dependencies, type/build, area/ci]
+    groups:
+      maven-minor:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: ci(deps)
+    labels: [dependencies, type/ci, area/ci]
+    groups:
+      actions-minor:
+        update-types: [minor, patch]
