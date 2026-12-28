@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Builds everything and runs all tests.
+  # Builds everything, and runs the plugin in the small projects under maven-plugin/src/it.
   # GitHub has few macOS machines, so macOS has its own workflow and never blocks a pull request.
   test:
     name: test (${{ matrix.os }}, Java ${{ matrix.java }})
