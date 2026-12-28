@@ -1,0 +1,67 @@
+name: Bug report
+description: jarsound gives a false alarm, misses a mistake or does not work as documented.
+type: Bug
+labels: ["type/bug", "status/triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. A false alarm is a bug too. Please search the open issues first.
+        **Do not report security issues here.** Report them privately, as [SECURITY.md](https://github.com/Diafyx/jarsound/blob/main/SECURITY.md) explains.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong. Paste any error message in full.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The JAR it happens with, best as Maven coordinates (group:name:version), and the settings or command you used.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What you expected to happen instead.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: jarsound version or commit
+      placeholder: "0.1.0 or 1a2b3c4"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: interface
+    attributes:
+      label: How do you use jarsound?
+      options:
+        - Maven plugin
+        - Command line
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Java version and Maven version.
+      placeholder: "Ubuntu 24.04, Java 21, Maven 3.9.16"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Logs or other context
+      description: Anything else that helps, such as the full output of jarsound.
