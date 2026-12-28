@@ -90,6 +90,10 @@ Count added plus deleted lines, without generated files.
 
 All labels are listed in [`.github/labels.yml`](.github/labels.yml). Add new labels there first.
 
+## Releases
+
+Maintainers follow [RELEASING.md](RELEASING.md). Add changes that users notice to [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 By contributing, you agree that your work is licensed under the [Apache License, Version 2.0](LICENSE).
