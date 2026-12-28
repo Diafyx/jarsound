@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Local scratch files
+.tmp/
+
+# Maven build output
+target/
+
+# Eclipse and IntelliJ project files
+*.iml
+.classpath
+.project
+.settings/
