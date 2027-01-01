@@ -2,9 +2,7 @@
 
 ## Supported versions
 
-jarsound has no release yet. Until 0.1.0 is out, fixes go to the `main` branch only.
-
-After that, only the latest release gets security fixes. Older releases do not get fixes, so please upgrade.
+Only the latest release gets security fixes. Older releases do not get fixes, so please upgrade.
 
 ## Reporting a vulnerability
 

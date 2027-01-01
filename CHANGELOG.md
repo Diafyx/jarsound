@@ -2,6 +2,10 @@
 
 All changes that users notice. The version numbers follow [Semantic Versioning](https://semver.org).
 
+## 0.2.0
+
+Not released yet.
+
 ## 0.1.0
 
 The first release.
