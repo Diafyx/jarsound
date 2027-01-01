@@ -16,6 +16,11 @@ updates:
     groups:
       maven-minor:
         update-types: [minor, patch]
+    ignore:
+      # The plugin promises to work with Maven 3.9. With a newer Maven here, the
+      # code could use something that 3.9 does not have, and nobody would notice.
+      - dependency-name: org.apache.maven:maven-core
+        update-types: [version-update:semver-minor, version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
