@@ -1,10 +1,10 @@
 # jarsound
 
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.diafyx/jarsound-maven-plugin?label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.diafyx/jarsound-maven-plugin)
+
 **Is your JAR sound?** jarsound checks a JAR for packing mistakes before you publish it.
 
 A release on Maven Central cannot be changed. If something is wrong inside the JAR, your users find it first, and you have to publish again. jarsound looks inside the finished JAR and tells you before that happens.
-
-> Not released yet. The version below is not on Maven Central.
 
 ## Mistakes like these
 
@@ -89,9 +89,11 @@ The last four need an earlier release to compare with. Rule names will not chang
 
 ## Use it without Maven
 
+Download `jarsound-0.1.0.jar` from the [latest release](https://github.com/Diafyx/jarsound/releases/latest). It needs Java 17 or newer.
+
 ```
-java -jar jarsound.jar my-library.jar
-java -jar jarsound.jar --previous my-library-1.0.0.jar my-library-1.0.1.jar
+java -jar jarsound-0.1.0.jar my-library.jar
+java -jar jarsound-0.1.0.jar --previous my-library-1.0.0.jar my-library-1.0.1.jar
 ```
 
 Add `--json` for a result that scripts and other tools can read. The exit code is 0 for no errors, 1 for errors, and 2 if a file could not be checked.
