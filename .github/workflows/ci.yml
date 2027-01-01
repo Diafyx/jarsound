@@ -42,7 +42,7 @@ jobs:
           cache: maven
       - run: mvn --batch-mode --no-transfer-progress verify
 
-  # Uses the released plugin from Maven Central in a new project, exactly as README.md says.
+  # Uses the released plugin and the released command line tool, exactly as README.md says.
   readme:
     name: README example
     runs-on: ubuntu-latest
