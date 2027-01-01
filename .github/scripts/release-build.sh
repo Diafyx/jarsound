@@ -45,6 +45,10 @@ fi
 # jarsound checks its own JARs with the finished program.
 base=$out/staging/io/github/diafyx
 cp "$base/jarsound/$version/jarsound-$version.jar" "$out/"
+if [[ "$(java -jar "$out/jarsound-$version.jar" --version)" != "jarsound $version" ]]; then
+  echo "::error::The program does not show version $version."
+  exit 1
+fi
 java -jar "$out/jarsound-$version.jar" "$base/jarsound/$version/jarsound-$version.jar" "$base/jarsound-maven-plugin/$version/jarsound-maven-plugin-$version.jar"
 (cd "$out" && sha256sum "jarsound-$version.jar" > SHA256SUMS)
 echo "Release files for $version are ready."

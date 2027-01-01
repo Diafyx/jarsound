@@ -21,6 +21,7 @@ public final class Main {
           --json       print the result as JSON
           --previous   the JAR of your last release, to compare with
           --off RULE   turn one rule off, can be used more than once
+          --version    show the version
           --help       show this text
 
         Rules: native-platform, native-ending, multi-release
@@ -48,6 +49,12 @@ public final class Main {
             switch (args[i]) {
                 case "--help", "-h" -> {
                     out.print(HELP);
+                    return 0;
+                }
+                case "--version" -> {
+                    // It is in the manifest, so it is only there in the finished JAR.
+                    String version = Main.class.getPackage().getImplementationVersion();
+                    out.println("jarsound " + (version == null ? "(unknown version)" : version));
                     return 0;
                 }
                 case "--json" -> json = true;

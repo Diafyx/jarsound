@@ -107,6 +107,7 @@ class JarsoundTest {
         same("exit not a JAR", "2", "" + run(FOLDER.resolve("index.csv").toString()));
         same("exit unknown rule", "2", "" + run("--off", "nonsense", good));
         same("exit no files", "2", "" + run());
+        same("exit version", "0", "" + run("--version"));
         same("damaged native file", "null", "" + NativeFile.read(new byte[] {'M', 'Z', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}));
     }
 
