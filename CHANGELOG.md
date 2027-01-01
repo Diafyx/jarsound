@@ -4,7 +4,7 @@ All changes that users notice. The version numbers follow [Semantic Versioning](
 
 ## 0.2.0
 
-Not released yet.
+- The command line tool has a `--version` option.
 
 ## 0.1.0
 

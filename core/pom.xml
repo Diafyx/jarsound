@@ -33,6 +33,7 @@
           <archive>
             <manifest>
               <mainClass>io.github.diafyx.jarsound.Main</mainClass>
+              <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
             </manifest>
             <manifestEntries>
               <Automatic-Module-Name>io.github.diafyx.jarsound</Automatic-Module-Name>
