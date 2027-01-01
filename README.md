@@ -98,6 +98,27 @@ java -jar jarsound-0.1.0.jar --previous my-library-1.0.0.jar my-library-1.0.1.ja
 
 Add `--json` for a result that scripts and other tools can read. The exit code is 0 for no errors, 1 for errors, and 2 if a file could not be checked.
 
+### With Gradle or another build, on GitHub
+
+Add this step to your workflow, after the step that builds your JAR. Change `com/example/my-library` to the group and name of your library, with `/` instead of the dots in the group. Change the other `my-library` to the name of your library too, and `build/libs` if your JAR is in another folder.
+
+```yaml
+- name: Check the JAR with jarsound
+  run: |
+    # Get jarsound, and check that it is the right file.
+    curl -sSfLO https://github.com/Diafyx/jarsound/releases/download/v0.1.0/jarsound-0.1.0.jar
+    echo "bb4aea7bbb8a358281b67c7ee807ecf6f99b3840d7db09baced1f0bc779b12cd  jarsound-0.1.0.jar" | sha256sum --check
+    # Get your last release from Maven Central.
+    central=https://repo1.maven.org/maven2/com/example/my-library
+    last=$(curl -sSf $central/maven-metadata.xml | sed -n 's|.*<release>\(.*\)</release>.*|\1|p')
+    curl -sSf -o last-release.jar $central/$last/my-library-$last.jar
+    # Compare your new JAR with it.
+    jar=$(ls build/libs/*.jar | grep -v -e -sources -e -javadoc)
+    java -jar jarsound-0.1.0.jar --previous last-release.jar $jar
+```
+
+It needs Java 17 or newer and a Linux machine. It checks one JAR, and compares it with the newest release on Maven Central, which can also be a beta version. To compare with another release, write for example `last=1.4.0`. Before your first release there is nothing to compare with, so leave out the three lines for the last release and `--previous last-release.jar`.
+
 ## What it does not do
 
 - It does not run or load your library. It only reads the file.

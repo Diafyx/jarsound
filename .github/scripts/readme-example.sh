@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Makes a new project with the plugin lines from README.md, as a user would, and builds it.
-# So it uses the released plugin from Maven Central, not the code in this repository.
+# Tries the two examples in README.md as a user would: the plugin in a new project, and the
+# workflow step. So it uses the released files, not the code in this repository.
 # The project has the name of jarsound itself but no module name, so the plugin must find
 # the last release of jarsound and ask about the module name.
 set -euo pipefail
@@ -36,5 +36,21 @@ POM
 "${MVN:-mvn}" --batch-mode --no-transfer-progress -f "$dir/pom.xml" verify | tee "$dir/build.log"
 if ! grep -q 'QUESTION module-name' "$dir/build.log"; then
   echo "::error::The plugin did not compare the new JAR with the last release."
+  exit 1
+fi
+
+# The workflow step, for the same new JAR. GitHub also runs such a step with `bash -e`.
+step=$(awk '/^```yaml$/ { on = 1; next } /^```$/ { on = 0 } on' README.md | sed -n '/^  run: |$/,$p' | sed '1d; s/^    //')
+if [[ "$step" != *com/example/my-library* ]]; then
+  echo "::error::The workflow example in README.md was not found."
+  exit 1
+fi
+mkdir -p "$dir/build/libs"
+cp "$dir/target/jarsound-999.0.0.jar" "$dir/build/libs/"
+touch "$dir/build/libs/jarsound-999.0.0-sources.jar"
+step=${step//com\/example\/my-library/io/github/diafyx/jarsound}
+(cd "$dir" && bash -e <<< "${step//my-library/jarsound}") | tee "$dir/step.log"
+if ! grep -q 'QUESTION module-name' "$dir/step.log"; then
+  echo "::error::The workflow example did not compare the new JAR with the last release."
   exit 1
 fi
